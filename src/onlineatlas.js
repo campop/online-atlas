@@ -1512,7 +1512,9 @@ const onlineatlas = (function ($) {
 		{
 			html = '<div id="moredetailsbox">' + html + '</div>';
 			vex.dialog.buttons.YES.text = 'Close';
-			vex.dialog.alert ({unsafeMessage: html, showCloseButton: true, className: 'vex vex-theme-plain wider'});
+			const dialog = vex.dialog.alert ({unsafeMessage: html, showCloseButton: true, className: 'vex vex-theme-plain wider'});
+			// Make the scrollable message reachable by keyboard in browsers that skip it.
+			$(dialog.form).find ('.vex-dialog-message').attr ('tabindex', '0');
 		},
 		
 		
