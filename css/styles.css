@@ -121,8 +121,11 @@ body .campl-main-content .ui-autocomplete, body .campl-main-content .ui-autocomp
 /* More details box */
 #onlineatlas a.moredetails {color: white; background-color: #111; font-size: 0.83em; border-radius: 5px; padding: 2px;}
 #onlineatlas #aboutfields {display: none;}
-body .vex.vex-theme-plain.wider .vex-content {width: 75%; padding: 25px; min-height: 300px;}
-body /* vex needs to be attached to body as otherwise is buggy */ #moredetailsboxcontent {max-height: 500px; overflow-y: scroll;}
+/* Vex attaches the dialog to body. Fit it to the viewport and scroll only the field description. */
+body .vex.vex-theme-plain.wider {display: flex; align-items: center; padding: 5vh 0;}
+body .vex.vex-theme-plain.wider .vex-content {width: 75%; max-height: 100%; padding: 25px;}
+body .vex.vex-theme-plain.wider .vex-content, body .vex.vex-theme-plain.wider .vex-dialog-form {display: flex; flex-direction: column; min-height: 0;}
+body .vex.vex-theme-plain.wider .vex-dialog-message {overflow: auto; overflow-wrap: anywhere;}
 
 /* Popups (adjustments to emulate Leaflet.js) - see https://github.com/mapbox/mapbox-gl-js/issues/8368 */
 @keyframes fadein {from {opacity: 0;} to {opacity: 1;}}
